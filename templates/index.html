@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +8,10 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body data-submitted="{{ 'yes' if request.method == 'POST' else 'no' }}">
-<div class="app-shell">
-    <aside class="sidebar">
+<div class="app-shell" id="app-shell">
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
+
+    <aside class="sidebar" id="app-sidebar">
         <a class="brand" href="{{ url_for('home', page='home') }}">
             <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
                 <path d="M32 6 C18 6 10 16 10 30 V53 L21 46 L32 53 L43 46 L54 53 V30 C54 16 46 6 32 6Z"
@@ -24,20 +27,22 @@
         </a>
 
         <p class="nav-label">WORKSPACE</p>
+
         <nav class="navigation">
             <a href="{{ url_for('home', page='home') }}"
                class="nav-link {{ 'active' if page == 'home' else '' }}">
                 <span class="nav-icon">⌂</span> Home
             </a>
+
             <a href="{{ url_for('home', page='decode') }}"
                class="nav-link {{ 'active' if page == 'decode' else '' }}">
                 <span class="nav-icon">⌕</span> Multi Decode
             </a>
+
             <a href="{{ url_for('home', page='encode') }}"
                class="nav-link {{ 'active' if page == 'encode' else '' }}">
                 <span class="nav-icon">⌘</span> Multi Encode
             </a>
-       
         </nav>
 
         <div class="sidebar-bottom">
@@ -46,7 +51,7 @@
             </a>
 
             <a href="{{ url_for('help_page') }}" class="nav-link">
-                <span class="nav-icon">📖</span> Help & Guidelines
+                <span class="nav-icon">📖</span> Help &amp; Guidelines
             </a>
 
             <a href="{{ url_for('feedback') }}" class="nav-link">
@@ -58,48 +63,94 @@
             </div>
 
             <p class="sidebar-version">CodePhantom v0.5</p>
-           </div>
+        </div>
     </aside>
 
     <main class="main-content">
         <header class="topbar">
-            <div>
-                <p class="eyebrow">YOUR PERSONAL CODE LAB</p>
-                <h1>
-                    {% if page == 'home' %}Welcome to CodePhantom
-                    {% elif page == 'encode' %}Encode a message
-                    {% else %}Multi Decode{% endif %}
-                </h1>
+            <div class="topbar-heading">
+                <button
+                    type="button"
+                    class="menu-toggle"
+                    id="sidebar-toggle"
+                    aria-controls="app-sidebar"
+                    aria-expanded="false"
+                    aria-label="Open navigation menu"
+                >☰ <span>Menu</span></button>
+
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL CODE LAB</p>
+                    <h1>
+                        {% if page == 'home' %}Welcome to CodePhantom
+                        {% elif page == 'encode' %}Encode a message
+                        {% else %}Multi Decode{% endif %}
+                    </h1>
+                </div>
             </div>
-         </header>
+        </header>
 
         {% if page == 'home' %}
         <section class="hero-card">
             <div class="hero-content">
                 <span class="pill">WELCOME, AGENT</span>
+
                 <h2>Every code has a story.<br><span>Find what it says.</span></h2>
+
                 <p>
                     Transform messages into different code formats or decode
                     hidden text. Your next discovery starts here.
                 </p>
+
                 <div class="hero-actions">
                     <a class="primary-button" href="{{ url_for('home', page='encode') }}">
                         Start encoding →
                     </a>
+
                     <a class="secondary-button" href="{{ url_for('home', page='decode') }}">
                         Decode a message
                     </a>
                 </div>
             </div>
 
-            <div class="hero-symbol">
-                <img
-                    src="{{ url_for('static', filename='codephantom-welcome.png') }}"
-                    alt="CodePhantom ghost decoding and encoding messages"
-                    class="welcome-image"
-                >
-           </div>
+            <div class="hero-symbol" aria-hidden="true">
+                <svg viewBox="0 0 180 180">
+                    <defs>
+                        <linearGradient id="phantom-glow" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="var(--accent)" stop-opacity=".95"/>
+                            <stop offset="100%" stop-color="var(--accent)" stop-opacity=".22"/>
+                        </linearGradient>
+                    </defs>
 
+                    <path d="M90 13 151 48 151 119 90 154 29 119 29 48Z"
+                          fill="none" stroke="url(#phantom-glow)" stroke-width="2"/>
+
+                    <path d="M90 30 136 56 136 110 90 136 44 110 44 56Z"
+                          fill="rgba(var(--accent-rgb), .06)"
+                          stroke="var(--accent)" stroke-opacity=".55" stroke-width="1.5"/>
+
+                    <path d="M90 30V13 M136 56l15-8 M136 110l15 9 M90 136v18 M44 110l-15 9 M44 56l-15-8"
+                          fill="none" stroke="var(--accent)" stroke-opacity=".55" stroke-width="2"/>
+
+                    <circle cx="90" cy="74" r="28"
+                            fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+
+                    <path d="M81 66c1-8 16-11 21-2 5 9-7 12-11 18-2 3-2 5-2 8"
+                          fill="none" stroke="var(--accent)" stroke-width="5"
+                          stroke-linecap="round"/>
+
+                    <circle cx="89" cy="101" r="3" fill="var(--accent)"/>
+
+                    <path d="M66 119h48" stroke="var(--accent)"
+                          stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+
+                    <circle cx="90" cy="13" r="4" fill="var(--accent)"/>
+                    <circle cx="151" cy="48" r="4" fill="var(--accent)"/>
+                    <circle cx="151" cy="119" r="4" fill="var(--accent)"/>
+                    <circle cx="90" cy="154" r="4" fill="var(--accent)"/>
+                    <circle cx="29" cy="119" r="4" fill="var(--accent)"/>
+                    <circle cx="29" cy="48" r="4" fill="var(--accent)"/>
+                </svg>
+            </div>
         </section>
 
         <section class="feature-grid">
@@ -109,6 +160,7 @@
                 <p>Convert plain text into a code format of your choice.</p>
                 <span class="feature-link">Explore encoding →</span>
             </a>
+
             <a class="feature-card" href="{{ url_for('home', page='decode') }}">
                 <span class="feature-icon">⌕</span>
                 <h3>Multi Decode</h3>
@@ -131,9 +183,11 @@
                 <span class="pill">
                     {{ 'ENCODING TOOL' if page == 'encode' else 'DECODING TOOL' }}
                 </span>
+
                 <h2>
                     {{ 'Transform your text' if page == 'encode' else 'Reveal your message' }}
                 </h2>
+
                 <p class="muted">
                     {{ 'Choose a format and turn your message into code.' if page == 'encode'
                        else 'Choose the format of your code to translate it back into text.' }}
@@ -161,7 +215,8 @@
                     <option value="nato" {{ 'selected' if mode == 'nato' else '' }}>NATO Alphabet</option>
                 </select>
 
-                <label for="message">YOUR {{ 'TEXT' if page == 'encode' else 'CODE' }}</label>
+                <label for="message">{{ 'YOUR TEXT' if page == 'encode' else 'YOUR CODE' }}</label>
+
                 <textarea id="message" name="message" rows="7"
                           placeholder="{{ 'Type a message to encode...' if page == 'encode' else 'Paste your encoded message here...' }}"
                           required>{{ message }}</textarea>
@@ -179,6 +234,7 @@
                         Copy result
                     </button>
                 </div>
+
                 <pre id="result-text">{{ result }}</pre>
                 <p id="copy-status" class="muted small" aria-live="polite"></p>
             </section>
@@ -202,18 +258,14 @@
     </main>
 </div>
 
-
 <script>
     const body = document.body;
-
-    // Elements on the main CodePhantom page
     const modeSelect = document.getElementById("mode");
     const brightnessToggle = document.getElementById("brightness-toggle");
     const brightnessIcon = document.getElementById("brightness-icon");
     const brightnessLabel = document.getElementById("brightness-label");
     const themeButtons = document.querySelectorAll(".theme-choice");
 
-    // Accent colour settings
     const accents = {
         blue: ["#6686d8", "102, 134, 216"],
         teal: ["#4e9b96", "78, 155, 150"],
@@ -221,25 +273,17 @@
         green: ["#759779", "117, 151, 121"]
     };
 
-    // Apply preferences saved on the Settings page
     function applySavedSettings() {
-        const brightness =
-            localStorage.getItem("cp-brightness") || "dark";
-        const accent =
-            localStorage.getItem("cp-accent") || "blue";
-        const environment =
-            localStorage.getItem("cp-environment") || "plain";
+        const brightness = localStorage.getItem("cp-brightness") || "dark";
+        const accent = localStorage.getItem("cp-accent") || "blue";
+        const environment = localStorage.getItem("cp-environment") || "plain";
 
         body.classList.toggle("day-mode", brightness === "day");
 
         const selectedAccent = accents[accent] || accents.blue;
 
-        document.documentElement.style.setProperty(
-            "--accent", selectedAccent[0]
-        );
-        document.documentElement.style.setProperty(
-            "--accent-rgb", selectedAccent[1]
-        );
+        document.documentElement.style.setProperty("--accent", selectedAccent[0]);
+        document.documentElement.style.setProperty("--accent-rgb", selectedAccent[1]);
 
         const environments = [
             "env-classic",
@@ -261,16 +305,13 @@
                 : "env-classic"
         );
 
-        // Keep the brightness button in sync
         if (brightnessIcon && brightnessLabel) {
-            brightnessIcon.textContent =
-                brightness === "day" ? "☾" : "☀";
+            brightnessIcon.textContent = brightness === "day" ? "☾" : "☀";
             brightnessLabel.textContent =
                 brightness === "day" ? "Dark mode" : "Light mode";
         }
     }
 
-    // Brightness button: save and apply the new choice
     function applyBrightness(value) {
         localStorage.setItem("cp-brightness", value);
         applySavedSettings();
@@ -283,23 +324,18 @@
         });
     }
 
-    // Keep the existing Phantom / Matrix / Cipher Grid controls
     function applyTheme(value) {
-        body.classList.remove(
-            "theme-phantom", "theme-matrix", "theme-grid"
-        );
+        body.classList.remove("theme-phantom", "theme-matrix", "theme-grid");
         body.classList.add("theme-" + value);
         localStorage.setItem("cp-theme", value);
 
         themeButtons.forEach(button => {
-            button.classList.toggle(
-                "selected", button.dataset.theme === value
-            );
+            button.classList.toggle("selected", button.dataset.theme === value);
         });
     }
 
-    const savedTheme =
-        localStorage.getItem("cp-theme") || "phantom";
+    const savedTheme = localStorage.getItem("cp-theme") || "phantom";
+
     applyTheme(
         ["phantom", "matrix", "grid"].includes(savedTheme)
             ? savedTheme
@@ -312,16 +348,13 @@
         });
     });
 
-    // Restore the saved code format
     if (modeSelect) {
         const savedMode = localStorage.getItem("cp-mode");
 
         if (
             document.body.dataset.submitted !== "yes" &&
             savedMode &&
-            [...modeSelect.options].some(
-                option => option.value === savedMode
-            )
+            [...modeSelect.options].some(option => option.value === savedMode)
         ) {
             modeSelect.value = savedMode;
         }
@@ -331,13 +364,11 @@
         });
     }
 
-    // Copy the result
     const copyButton = document.getElementById("copy-result");
 
     if (copyButton) {
         copyButton.addEventListener("click", async () => {
-            const resultText =
-                document.getElementById("result-text").textContent;
+            const resultText = document.getElementById("result-text").textContent;
             const status = document.getElementById("copy-status");
 
             try {
@@ -350,7 +381,56 @@
         });
     }
 
-    // Load saved preferences when the page opens
+    // Mobile sidebar menu
+    const appShell = document.getElementById("app-shell");
+    const sidebarToggle = document.getElementById("sidebar-toggle");
+    const sidebarBackdrop = document.getElementById("sidebar-backdrop");
+    const appSidebar = document.getElementById("app-sidebar");
+
+    function setSidebarOpen(open) {
+        if (!appShell || !sidebarToggle) return;
+
+        appShell.classList.toggle("sidebar-open", open);
+        sidebarToggle.setAttribute("aria-expanded", String(open));
+        sidebarToggle.setAttribute(
+            "aria-label",
+            open ? "Close navigation menu" : "Open navigation menu"
+        );
+
+        sidebarToggle.firstChild.textContent = open ? "✕ " : "☰ ";
+
+        const menuLabel = sidebarToggle.querySelector("span");
+        if (menuLabel) {
+            menuLabel.textContent = open ? "Close" : "Menu";
+        }
+
+        if (sidebarBackdrop) {
+            sidebarBackdrop.tabIndex = open ? 0 : -1;
+        }
+
+        document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener("click", () => {
+            setSidebarOpen(!appShell.classList.contains("sidebar-open"));
+        });
+    }
+
+    if (sidebarBackdrop) {
+        sidebarBackdrop.addEventListener("click", () => setSidebarOpen(false));
+    }
+
+    if (appSidebar) {
+        appSidebar.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => setSidebarOpen(false));
+        });
+    }
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") setSidebarOpen(false);
+    });
+
     applySavedSettings();
 </script>
 </body>
