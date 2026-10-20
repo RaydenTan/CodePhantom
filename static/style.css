@@ -995,3 +995,38 @@ footer span {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* CodePhantom circular welcome logo */
+
+.welcome-art {
+    flex: 0 1 390px;
+    width: 100%;
+    min-width: 0;
+}
+
+.welcome-image {
+    display: block;
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+@media (max-width: 760px) {
+    .hero-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .welcome-art {
+        flex: none;
+        width: 100%;
+    }
+
+    .welcome-image {
+        max-width: 300px;
+    }
+}
