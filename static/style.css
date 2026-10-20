@@ -1293,8 +1293,13 @@ footer span {
     }
 
     .hero-symbol {
-        display: none;
-    }
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    opacity: 1;
+}
 
     .feature-grid {
         grid-template-columns: 1fr;
