@@ -1375,3 +1375,27 @@ footer span {
         animation-iteration-count: 1 !important;
     }
 }
+
+.welcome-hero {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.welcome-image {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 0 auto 20px;
+    border-radius: 18px;
+}
+
+.welcome-hero h1 {
+    color: #55baff;
+    margin-bottom: 10px;
+}
+
+.welcome-hero p {
+    color: #a9c9ee;
+    letter-spacing: 3px;
+}
