@@ -1,10 +1,14 @@
+
 from flask import Flask, render_template, request
 from engine.encode import encode
 from engine.decode import decode
 
 app = Flask(__name__)
 
-GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfh0nX4lbgszl9aVP8KP5bFTWENFvcWhzC3ikA0rpgCnPX-cA/viewform"
+GOOGLE_FORM_URL = (
+    "https://docs.google.com/forms/d/e/"
+    "1FAIpQLSfh0nX4lbgszl9aVP8KP5bFTWENFvcWhzC3ikA0rpgCnPX-cA/viewform"
+)
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -26,13 +30,23 @@ def home():
             if action == "encode":
                 result = encode(message, mode)
                 page = "encode"
+
             elif action == "decode":
                 result = decode(message, mode)
                 page = "decode"
+
             else:
                 error = "Unknown action."
+
         except (ValueError, KeyError) as exc:
             error = str(exc)
+
+        except Exception:
+            app.logger.exception("Unexpected encoding/decoding error.")
+            error = (
+                "Something went wrong while processing your message. "
+                "Please check your input and try again."
+            )
 
     if page not in ("home", "encode", "decode"):
         page = "home"
@@ -46,7 +60,6 @@ def home():
         action=action,
         page=page,
     )
-
 
 
 @app.route("/settings")
