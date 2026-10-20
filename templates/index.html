@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodePhantom | Decode the Unknown</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-submitted="{{ 'yes' if request.method == 'POST' else 'no' }}">
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('home', page='home') }}">
+            <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 6 C18 6 10 16 10 30 V53 L21 46 L32 53 L43 46 L54 53 V30 C54 16 46 6 32 6Z"
+                      fill="none" stroke="currentColor" stroke-width="3"
+                      stroke-linejoin="round"/>
+                <circle cx="25" cy="29" r="3" fill="currentColor"/>
+                <circle cx="39" cy="29" r="3" fill="currentColor"/>
+                <path d="M25 38 Q32 43 39 38" fill="none"
+                      stroke="currentColor" stroke-width="2.5"
+                      stroke-linecap="round"/>
+            </svg>
+            <span>Code<span class="brand-accent">Phantom</span></span>
+        </a>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="navigation">
+            <a href="{{ url_for('home', page='home') }}"
+               class="nav-link {{ 'active' if page == 'home' else '' }}">
+                <span class="nav-icon">⌂</span> Home
+            </a>
+            <a href="{{ url_for('home', page='decode') }}"
+               class="nav-link {{ 'active' if page == 'decode' else '' }}">
+                <span class="nav-icon">⌕</span> Multi Decode
+            </a>
+            <a href="{{ url_for('home', page='encode') }}"
+               class="nav-link {{ 'active' if page == 'encode' else '' }}">
+                <span class="nav-icon">⌘</span> Multi Encode
+            </a>
+       
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('settings') }}" class="nav-link">
+                <span class="nav-icon">⚙</span> Settings
+            </a>
+
+            <a href="{{ url_for('help_page') }}" class="nav-link">
+                <span class="nav-icon">📖</span> Help & Guidelines
+            </a>
+
+            <a href="{{ url_for('feedback') }}" class="nav-link">
+                <span class="nav-icon">💬</span> Feedback
+            </a>
+
+            <div class="status">
+                <span></span> Development build
+            </div>
+
+            <p class="sidebar-version">CodePhantom v0.5</p>
+           </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL CODE LAB</p>
+                <h1>
+                    {% if page == 'home' %}Welcome to CodePhantom
+                    {% elif page == 'encode' %}Encode a message
+                    {% else %}Multi Decode{% endif %}
+                </h1>
+            </div>
+         </header>
+
+        {% if page == 'home' %}
+        <section class="hero-card">
+            <div class="hero-content">
+                <span class="pill">WELCOME, AGENT</span>
+                <h2>Every code has a story.<br><span>Find what it says.</span></h2>
+                <p>
+                    Transform messages into different code formats or decode
+                    hidden text. Your next discovery starts here.
+                </p>
+                <div class="hero-actions">
+                    <a class="primary-button" href="{{ url_for('home', page='encode') }}">
+                        Start encoding →
+                    </a>
+                    <a class="secondary-button" href="{{ url_for('home', page='decode') }}">
+                        Decode a message
+                    </a>
+                </div>
+            </div>
+            <div class="hero-symbol" aria-hidden="true">
+                <svg viewBox="0 0 160 160">
+                    <circle cx="80" cy="80" r="65" fill="none"
+                            stroke="currentColor" stroke-width="1" opacity=".25"/>
+                    <circle cx="80" cy="80" r="48" fill="none"
+                            stroke="currentColor" stroke-width="1" stroke-dasharray="4 6"/>
+                    <path d="M80 30 L124 55 L124 105 L80 130 L36 105 L36 55Z"
+                          fill="none" stroke="currentColor" stroke-width="2"/>
+                    <text x="80" y="89" text-anchor="middle"
+                          font-size="29" font-family="monospace"
+                          fill="currentColor">?</text>
+                </svg>
+            </div>
+        </section>
+
+        <section class="feature-grid">
+            <a class="feature-card" href="{{ url_for('home', page='encode') }}">
+                <span class="feature-icon">↗</span>
+                <h3>Encode</h3>
+                <p>Convert plain text into a code format of your choice.</p>
+                <span class="feature-link">Explore encoding →</span>
+            </a>
+            <a class="feature-card" href="{{ url_for('home', page='decode') }}">
+                <span class="feature-icon">⌕</span>
+                <h3>Multi Decode</h3>
+                <p>Turn encoded text back into something you can read.</p>
+                <span class="feature-link">Explore decoding →</span>
+            </a>
+        </section>
+
+        <div class="notice">
+            <strong>🚧 Still under development</strong>
+            <p>
+                CodePhantom is a work in progress. Some features may change
+                as new tools and improvements are added.
+            </p>
+        </div>
+
+        {% else %}
+        <section class="tool-card">
+            <div class="section-intro">
+                <span class="pill">
+                    {{ 'ENCODING TOOL' if page == 'encode' else 'DECODING TOOL' }}
+                </span>
+                <h2>
+                    {{ 'Transform your text' if page == 'encode' else 'Reveal your message' }}
+                </h2>
+                <p class="muted">
+                    {{ 'Choose a format and turn your message into code.' if page == 'encode'
+                       else 'Choose the format of your code to translate it back into text.' }}
+                </p>
+            </div>
+
+            <form method="POST" id="code-form">
+                <input type="hidden" name="page" value="{{ page }}">
+                <input type="hidden" name="action"
+                       value="{{ 'encode' if page == 'encode' else 'decode' }}">
+
+                <label for="mode">CODE FORMAT</label>
+                <select id="mode" name="mode">
+                    <option value="morse" {{ 'selected' if mode == 'morse' else '' }}>Morse Code</option>
+                    <option value="binary" {{ 'selected' if mode == 'binary' else '' }}>Binary</option>
+                    <option value="base64" {{ 'selected' if mode == 'base64' else '' }}>Base64</option>
+                    <option value="hex" {{ 'selected' if mode in ('hex', 'hexadecimal') else '' }}>Hexadecimal</option>
+                    <option value="caesar" {{ 'selected' if mode == 'caesar' else '' }}>Caesar Cipher</option>
+                    <option value="rot13" {{ 'selected' if mode == 'rot13' else '' }}>ROT13</option>
+                    <option value="ascii" {{ 'selected' if mode in ('ascii', 'unicode') else '' }}>ASCII / Unicode</option>
+                    <option value="url" {{ 'selected' if mode == 'url' else '' }}>URL Encoding</option>
+                    <option value="html" {{ 'selected' if mode == 'html' else '' }}>HTML Entities</option>
+                    <option value="vigenere" {{ 'selected' if mode == 'vigenere' else '' }}>Vigenère Cipher</option>
+                    <option value="bacon" {{ 'selected' if mode == 'bacon' else '' }}>Bacon's Cipher</option>
+                    <option value="nato" {{ 'selected' if mode == 'nato' else '' }}>NATO Alphabet</option>
+                </select>
+
+                <label for="message">YOUR {{ 'TEXT' if page == 'encode' else 'CODE' }}</label>
+                <textarea id="message" name="message" rows="7"
+                          placeholder="{{ 'Type a message to encode...' if page == 'encode' else 'Paste your encoded message here...' }}"
+                          required>{{ message }}</textarea>
+
+                <button class="primary-button submit-button" type="submit">
+                    {{ 'Encode message ↗' if page == 'encode' else 'Decode message ↗' }}
+                </button>
+            </form>
+
+            {% if result %}
+            <section class="output-panel" aria-live="polite">
+                <div class="output-heading">
+                    <h3>Result</h3>
+                    <button type="button" id="copy-result" class="secondary-button">
+                        Copy result
+                    </button>
+                </div>
+                <pre id="result-text">{{ result }}</pre>
+                <p id="copy-status" class="muted small" aria-live="polite"></p>
+            </section>
+            {% endif %}
+
+            {% if error %}
+            <section class="error-panel" role="alert">
+                <strong>Something needs checking</strong>
+                <p>{{ error }}</p>
+            </section>
+            {% endif %}
+        </section>
+
+        <p class="tool-tip">
+            TIP: Your selected code format is saved in this browser.
+            Change it whenever you want.
+        </p>
+        {% endif %}
+
+        <footer>CodePhantom <span>•</span> Decode the unknown.</footer>
+    </main>
+</div>
+
+
+<script>
+    const body = document.body;
+
+    // Elements on the main CodePhantom page
+    const modeSelect = document.getElementById("mode");
+    const brightnessToggle = document.getElementById("brightness-toggle");
+    const brightnessIcon = document.getElementById("brightness-icon");
+    const brightnessLabel = document.getElementById("brightness-label");
+    const themeButtons = document.querySelectorAll(".theme-choice");
+
+    // Accent colour settings
+    const accents = {
+        blue: ["#6686d8", "102, 134, 216"],
+        teal: ["#4e9b96", "78, 155, 150"],
+        purple: ["#8c78c6", "140, 120, 198"],
+        green: ["#759779", "117, 151, 121"]
+    };
+
+    // Apply preferences saved on the Settings page
+    function applySavedSettings() {
+        const brightness =
+            localStorage.getItem("cp-brightness") || "dark";
+        const accent =
+            localStorage.getItem("cp-accent") || "blue";
+        const environment =
+            localStorage.getItem("cp-environment") || "plain";
+
+        body.classList.toggle("day-mode", brightness === "day");
+
+        const selectedAccent = accents[accent] || accents.blue;
+
+        document.documentElement.style.setProperty(
+            "--accent", selectedAccent[0]
+        );
+        document.documentElement.style.setProperty(
+            "--accent-rgb", selectedAccent[1]
+        );
+
+        const environments = [
+            "env-classic",
+            "env-sketchbook",
+            "env-code-studio",
+            "env-blueprint",
+            "env-mystery-files",
+            "env-star-map"
+        ];
+
+        body.classList.remove(...environments);
+
+        const environmentClass =
+            environment === "plain" ? "env-classic" : "env-" + environment;
+
+        body.classList.add(
+            environments.includes(environmentClass)
+                ? environmentClass
+                : "env-classic"
+        );
+
+        // Keep the brightness button in sync
+        if (brightnessIcon && brightnessLabel) {
+            brightnessIcon.textContent =
+                brightness === "day" ? "☾" : "☀";
+            brightnessLabel.textContent =
+                brightness === "day" ? "Dark mode" : "Light mode";
+        }
+    }
+
+    // Brightness button: save and apply the new choice
+    function applyBrightness(value) {
+        localStorage.setItem("cp-brightness", value);
+        applySavedSettings();
+    }
+
+    if (brightnessToggle) {
+        brightnessToggle.addEventListener("click", () => {
+            const isDay = body.classList.contains("day-mode");
+            applyBrightness(isDay ? "dark" : "day");
+        });
+    }
+
+    // Keep the existing Phantom / Matrix / Cipher Grid controls
+    function applyTheme(value) {
+        body.classList.remove(
+            "theme-phantom", "theme-matrix", "theme-grid"
+        );
+        body.classList.add("theme-" + value);
+        localStorage.setItem("cp-theme", value);
+
+        themeButtons.forEach(button => {
+            button.classList.toggle(
+                "selected", button.dataset.theme === value
+            );
+        });
+    }
+
+    const savedTheme =
+        localStorage.getItem("cp-theme") || "phantom";
+    applyTheme(
+        ["phantom", "matrix", "grid"].includes(savedTheme)
+            ? savedTheme
+            : "phantom"
+    );
+
+    themeButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            applyTheme(button.dataset.theme);
+        });
+    });
+
+    // Restore the saved code format
+    if (modeSelect) {
+        const savedMode = localStorage.getItem("cp-mode");
+
+        if (
+            document.body.dataset.submitted !== "yes" &&
+            savedMode &&
+            [...modeSelect.options].some(
+                option => option.value === savedMode
+            )
+        ) {
+            modeSelect.value = savedMode;
+        }
+
+        modeSelect.addEventListener("change", () => {
+            localStorage.setItem("cp-mode", modeSelect.value);
+        });
+    }
+
+    // Copy the result
+    const copyButton = document.getElementById("copy-result");
+
+    if (copyButton) {
+        copyButton.addEventListener("click", async () => {
+            const resultText =
+                document.getElementById("result-text").textContent;
+            const status = document.getElementById("copy-status");
+
+            try {
+                await navigator.clipboard.writeText(resultText);
+                status.textContent = "Copied to clipboard!";
+            } catch {
+                status.textContent =
+                    "Copy unavailable. Select the result and copy it manually.";
+            }
+        });
+    }
+
+    // Load saved preferences when the page opens
+    applySavedSettings();
+</script>
+</body>
+</html>
