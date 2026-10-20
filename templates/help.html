@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Guidelines | CodePhantom</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main style="max-width:850px;margin:40px auto;padding:24px;">
+        <a href="{{ url_for('home') }}">← Back to CodePhantom</a>
+        <p class="eyebrow">QUICK START GUIDE</p>
+        <h1>Help & Guidelines</h1>
+        <p>Everything you need to start exploring codes.</p>
+
+        <section class="settings-card">
+            <h2>How to encode</h2>
+            <ol>
+                <li>Open the Encode page.</li>
+                <li>Enter the message you want to convert.</li>
+                <li>Select an encoding format.</li>
+                <li>Press the Encode button.</li>
+                <li>Copy the result to use it elsewhere.</li>
+            </ol>
+        </section>
+
+        <section class="settings-card">
+            <h2>How to decode</h2>
+            <ol>
+                <li>Open Multi Decode.</li>
+                <li>Paste the encoded message.</li>
+                <li>Select the format that matches the message.</li>
+                <li>Press Decode to reveal the original text.</li>
+            </ol>
+            <p><strong>Tip:</strong> Encoding and decoding must use compatible formats.</p>
+        </section>
+
+        <section class="settings-card">
+            <h2>Which format should I use?</h2>
+            <ul>
+                <li><strong>Morse:</strong> dots and dashes, such as <code>.... . .-.. .-.. ---</code>.</li>
+                <li><strong>Binary:</strong> groups of 0s and 1s.</li>
+                <li><strong>Base64:</strong> text often containing letters, numbers, +, / or =.</li>
+                <li><strong>Hexadecimal:</strong> digits 0–9 and letters A–F.</li>
+                <li><strong>Caesar:</strong> letters shifted through the alphabet.</li>
+                <li><strong>ROT13:</strong> a letter substitution using a shift of 13.</li>
+                <li><strong>URL:</strong> encoded characters such as <code>%20</code>.</li>
+                <li><strong>HTML:</strong> entities such as <code>&amp;amp;</code>.</li>
+                <li><strong>Vigenère:</strong> requires the correct key.</li>
+            </ul>
+        </section>
+
+        <section class="settings-card">
+            <h2>Common problems</h2>
+            <ul>
+                <li><strong>Wrong output:</strong> check that you selected the correct format.</li>
+                <li><strong>Invalid Base64:</strong> check for missing characters or extra punctuation.</li>
+                <li><strong>Invalid binary:</strong> use only 0 and 1, with complete 8-bit groups.</li>
+                <li><strong>Vigenère doesn't work:</strong> the correct key must be supplied.</li>
+                <li><strong>Still stuck?</strong> Open Feedback and report the problem.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>
