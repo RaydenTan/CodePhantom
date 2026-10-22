@@ -285,17 +285,25 @@
                            min="1" value="{{ columns|default(3) }}" step="1">
                 </div>
 
-                <label for="message">
-                    {{ 'YOUR TEXT' if page == 'encode' else 'YOUR CODE' }}
-                </label>
 
-                <textarea id="message" name="message" rows="7"
-                          placeholder="{{ 'Type a message to encode...' if page == 'encode' else 'Paste your encoded message here...' }}"
-                          required>{{ message }}</textarea>
+                 <label for="message">
+                     {{ 'YOUR TEXT' if page == 'encode' else 'YOUR CODE' }}
+                 </label>
 
-                <button class="primary-button submit-button" type="submit">
-                    {{ 'Encode message ↗' if page == 'encode' else 'Decode message ↗' }}
-                </button>
+                 <textarea id="message" name="message" rows="7"
+                           placeholder="{{ 'Type a message to encode...' if page == 'encode' else 'Paste your encoded message here...' }}"
+                           required>{{ message }}</textarea>
+
+                 <div class="form-actions">
+                     <button class="primary-button submit-button" type="submit">
+                         {{ 'Encode message ↗' if page == 'encode' else 'Decode message ↗' }}
+                     </button>
+
+                     <button class="clear-btn" type="button" id="clear-btn">
+                         Clear
+                     </button>
+                 </div>
+
             </form>
 
             {% if result or (request.method == 'POST' and not error) %}
@@ -563,6 +571,50 @@
     });
 
     applySavedSettings();
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const clearButton = document.getElementById("clear-btn");
+
+    if (!clearButton) return;
+
+    clearButton.addEventListener("click", function () {
+        const messageInput = document.querySelector(
+            'textarea[name="message"], input[name="message"]'
+        );
+
+        const resultPanel = document.getElementById("result");
+        const resultOutput = document.getElementById("result-text");
+        const errorPanel = document.getElementById("error");
+
+        // Clear the user's input.
+        if (messageInput) {
+            messageInput.value = "";
+            messageInput.focus();
+        }
+
+        // Clear the output, if these elements exist.
+        if (resultOutput) {
+            resultOutput.textContent = "";
+        }
+
+        if (resultPanel) {
+            resultPanel.hidden = true;
+        }
+
+        // Clear any error message.
+        if (errorPanel) {
+            errorPanel.hidden = true;
+            errorPanel.textContent = "";
+        }
+
+        // Also clear any element explicitly marked as an output.
+        document.querySelectorAll("[data-clear-output]").forEach(function (el) {
+            el.textContent = "";
+            el.hidden = true;
+        });
+    });
+});
 </script>
 </body>
 </html>
