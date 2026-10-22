@@ -1030,3 +1030,33 @@ footer span {
         max-width: 300px;
     }
 }
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.clear-btn {
+    padding: 12px 20px;
+    border: 1px solid var(--border-color, #555);
+    border-radius: 10px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.clear-btn:hover {
+    background: var(--card-bg, rgba(128, 128, 128, 0.12));
+}
+
+.clear-btn:active {
+    transform: scale(0.97);
+}
+
+.clear-btn:focus-visible {
+    outline: 2px solid var(--accent-color, #8b5cf6);
+    outline-offset: 3px;
+}
